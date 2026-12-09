@@ -15,9 +15,6 @@ import:
 
 match:
   preferred:
-    media:
-      - 'Digital Media|File'
-      - 'CD'
     original_year: yes
 
 plugins:

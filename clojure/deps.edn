@@ -24,4 +24,9 @@
   :performance¬ {:extra-deps {criterium/criterium {:mvn/version "0.4.6"}
                               com.clojure-goes-fast/clj-memory-meter {:mvn/version "0.4.0"}}
                  :jvm-opts ["-Djdk.attach.allowAttachSelf"]}
+
+  :c/tr {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner 
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner"]}
   ,}}

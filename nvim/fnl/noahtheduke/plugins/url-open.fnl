@@ -2,22 +2,19 @@
 (import-macros {: when-require} "noahtheduke.util-macros")
 
 (λ config []
-  (when-require [url-open "url-open"
-                 handlers "url-open.modules.handlers"
-                 options "url-open.modules.options"]
-    (let [opts (options.apply_user_options
-                 {:open_only_when_cursor_on_url true
-                  :highlight_url {:all_urls {:enabled false}
-                                  :cursor_move {:enabled false}}})]
-      (url-open.setup opts)
-      (vim.api.nvim_create_user_command
-        :OpenUrlUnderCursor #(handlers.open_url opts)
-        {:nargs 0}))))
+  (when-require [url-open "url-open"]
+    (url-open.setup {:exact_cursor_match true
+                     :highlight {:link {:enabled false}
+                                 :active {:enabled false}}})
+    (url-open.enable_highlighting)
+    (vim.api.nvim_create_user_command
+      :OpenUrlUnderCursor url-open.open_url_under_cursor
+      {:nargs 0})))
 
 (comment
   (config))
 
 (utils.dep
   "https://github.com/sontungexpt/url-open"
-  {:cmd ["OpenUrlUnderCursor" "URLOpenUnderCursor"]
-   :config config})
+  {:config config
+   :tag "v2.9.0"})
